@@ -1,65 +1,61 @@
-// src/backend/RouteDatabase.js
+import groundFloorImg from '../assets/maps/ground floor.jpeg';
+import secondFloorImg from '../assets/maps/2nd floor.jpeg';
+import thirdFloorImg from '../assets/maps/3rd floor.jpeg';
+import fourthFloorImg from '../assets/maps/4th floor.jpeg';
 
-// Represents the floors available in PJ Block
 export const floors = [
-  { id: 'gf', name: 'Ground Floor' },
-  { id: 'f1', name: 'First Floor' },
-  { id: 'f2', name: 'Second Floor' },
+  { id: 'gf', name: 'Ground Floor', image: groundFloorImg },
+  { id: 'f1', name: 'First Floor - Library', image: null }, // Library placeholder
+  { id: 'f2', name: 'Second Floor', image: secondFloorImg },
+  { id: 'f3', name: 'Third Floor', image: thirdFloorImg },
+  { id: 'f4', name: 'Fourth Floor', image: fourthFloorImg },
 ];
 
-// List of available rooms to search
 export const locations = [
-  { id: 'room-101', name: 'Classroom 101', floorId: 'f1', type: 'Classroom' },
-  { id: 'room-102', name: 'Classroom 102', floorId: 'f1', type: 'Classroom' },
-  { id: 'lab-gf-1', name: 'Physics Lab', floorId: 'gf', type: 'Lab' },
-  { id: 'seminar-hall', name: 'Main Seminar Hall', floorId: 'f2', type: 'Hall' },
-  { id: 'staff-room', name: 'Staff Room', floorId: 'gf', type: 'Office' },
-  { id: 'canteen', name: 'Canteen', floorId: 'gf', type: 'Food' },
+  // Ground Floor
+  { id: 'auditorium-1', name: 'Auditorium 1', floorId: 'gf', type: 'Hall', coords: { x: 50, y: 55 } },
+  { id: 'auditorium-2', name: 'Auditorium 2', floorId: 'gf', type: 'Hall', coords: { x: 25, y: 55 } },
+  { id: 'reception', name: 'Waiting / Reception', floorId: 'gf', type: 'Office', coords: { x: 75, y: 40 } },
+  { id: 'board-room-40', name: '40 Cap Board Room', floorId: 'gf', type: 'Office', coords: { x: 80, y: 65 } },
+  
+  // First Floor
+  { id: 'library-main', name: 'Library Main Hall', floorId: 'f1', type: 'Library', coords: { x: 50, y: 50 } },
+
+  // Second Floor
+  { id: 'room-201', name: 'Classroom 201', floorId: 'f2', type: 'Classroom', coords: { x: 30, y: 60 } },
+  { id: 'room-202', name: 'Classroom 202', floorId: 'f2', type: 'Classroom', coords: { x: 20, y: 60 } },
+  { id: 'room-208', name: 'Classroom 208', floorId: 'f2', type: 'Classroom', coords: { x: 15, y: 20 } },
+  { id: 'room-210', name: 'Classroom 210', floorId: 'f2', type: 'Classroom', coords: { x: 35, y: 30 } },
+  { id: 'room-215', name: 'Classroom 215', floorId: 'f2', type: 'Classroom', coords: { x: 85, y: 35 } },
+
+  // Third Floor
+  { id: 'room-301', name: 'Classroom 301', floorId: 'f3', type: 'Classroom', coords: { x: 10, y: 70 } },
+  { id: 'room-302', name: 'Classroom 302', floorId: 'f3', type: 'Classroom', coords: { x: 10, y: 60 } },
+  { id: 'room-306', name: 'Classroom 306', floorId: 'f3', type: 'Classroom', coords: { x: 10, y: 20 } },
+  { id: 'seminar-300', name: 'Seminar 120 Capacity', floorId: 'f3', type: 'Hall', coords: { x: 60, y: 25 } },
+
+  // Fourth Floor
+  { id: 'room-401', name: 'Classroom 401', floorId: 'f4', type: 'Classroom', coords: { x: 10, y: 75 } },
+  { id: 'room-402', name: 'Classroom 402', floorId: 'f4', type: 'Classroom', coords: { x: 10, y: 65 } },
+  { id: 'room-408', name: 'Classroom 408', floorId: 'f4', type: 'Classroom', coords: { x: 90, y: 40 } },
+  { id: 'pg-lab-10', name: 'PG Lab 10', floorId: 'f4', type: 'Lab', coords: { x: 40, y: 25 } },
+  { id: 'seminar-400', name: 'Seminar 150 Capacity', floorId: 'f4', type: 'Hall', coords: { x: 60, y: 25 } },
 ];
 
-// Mapping of starting points (defaulting to Main Entry) to destinations
-export const routeDatabase = {
-  'main-entry': {
-    'room-101': [
-      "From Main Entry, walk straight towards the central lobby.",
-      "Take the left staircase to the First Floor.",
-      "Turn left after exiting the staircase.",
-      "Room 101 is the second door on your right."
-    ],
-    'room-102': [
-      "From Main Entry, walk straight towards the central lobby.",
-      "Take the left staircase to the First Floor.",
-      "Turn left after exiting the staircase.",
-      "Walk past Room 101, Room 102 is the next door on your right."
-    ],
-    'lab-gf-1': [
-      "From Main Entry, take an immediate right.",
-      "Walk down the corridor until the end.",
-      "The Physics Lab is on your left."
-    ],
-    'seminar-hall': [
-      "From Main Entry, walk to the central elevators.",
-      "Take the elevator or main stairs to the Second Floor.",
-      "Exit the elevator/stairs and turn right.",
-      "The Main Seminar Hall double doors will be straight ahead."
-    ],
-    'staff-room': [
-      "From Main Entry, proceed straight through the lobby.",
-      "Take the corridor on the left, just before the stairs.",
-      "The Staff Room is the first door on the left."
-    ],
-    'canteen': [
-      "From Main Entry, exit the building from the back doors.",
-      "Follow the covered walkway to the adjoining annex.",
-      "The Canteen is located in the annex ground floor."
-    ]
-  }
+// Base entry points for each floor (approximate stairs/elevator center location on the map)
+export const entryPoints = {
+  'gf': { x: 60, y: 80 }, 
+  'f1': { x: 50, y: 80 },
+  'f2': { x: 42, y: 55 },
+  'f3': { x: 42, y: 55 },
+  'f4': { x: 42, y: 55 },
 };
 
-// Helper function to get route steps
 export const getRoute = (startId, endId) => {
-  if (routeDatabase[startId] && routeDatabase[startId][endId]) {
-    return routeDatabase[startId][endId];
-  }
-  return ["Path not found in database. Please ask for assistance at the reception."];
+  // We don't need text directions anymore as we are doing visual tracking!
+  // But we can return some descriptive text as well.
+  return [
+    "Follow the highlighted route on the map.",
+    "The glowing dot shows your real-time path to the destination."
+  ];
 };
